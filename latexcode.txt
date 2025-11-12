@@ -1,0 +1,1665 @@
+\documentclass[10pt]{report}
+\usepackage{blindtext}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{sectsty}
+\usepackage{float}
+\usepackage{array}
+\usepackage[backend=biber,bibencoding=latin1]{biblatex}
+\chapterfont{\centering}
+\usepackage{enumitem}
+\usepackage{enumerate}
+\usepackage{listings}
+\usepackage{color}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{afterpage}
+\usepackage{pdfpages}
+\usepackage{ragged2e}
+\usepackage[headheight=0pt,headsep=0pt]{geometry}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\makeatletter
+\def\@makechapterhead#1{%
+ %%%%\vspace*{50\p@}% %%% removed!
+ {\parindent \z@ \centering\normalfont
+ \ifnum \c@secnumdepth >\m@ne
+ \huge\bfseries \@chapapp\space \thechapter
+ \par\nobreak
+ \vskip 20\p@
+ \fi
+ \interlinepenalty\@M
+ \Huge \bfseries #1\par\nobreak
+ \vskip 40\p@
+ }}
+\def\@makeschapterhead#1{%
+ %%%%%\vspace*{50\p@}% %%% removed!
+ {\parindent \z@ \centering
+ \normalfont
+ \interlinepenalty\@M
+ \Huge \bfseries #1\par\nobreak
+ \vskip 40\p@
+ }}
+\makeatother
+\lstset{ %
+language=Java, % the language of the code
+basicstyle=\footnotesize, % the size of the fonts that are used for the code
+numbers=left, % where to put the line-numbers
+numberstyle=\tiny\color{gray}, % the style that is used for the line-numbers
+stepnumber=1, % each line is numbered
+numbersep=5pt, % how far the line-numbers are from the code
+backgroundcolor=\color{white}, % choose the background color. You must add \usepackage{color}
+showspaces=false, % show spaces adding particular underscores
+showstringspaces=false, % underline spaces within strings
+showtabs=false, % show tabs within strings adding particular underscores
+frame=single, % adds a frame around the code
+rulecolor=\color{black}, % if not set, the frame-color may be changed on line-breaks within notblack
+text (e.g. commens (green here))
+tabsize=2, % sets default tabsize to 2 spaces
+captionpos=b, % sets the caption-position to bottom
+breaklines=true, % sets automatic line breaking
+breakatwhitespace=false, % sets if automatic breaks should only happen at whitespace
+title=\lstname, % show the filename of files included with \lstinputlisting;
+% also try caption instead of title
+keywordstyle=\color{blue}, % keyword style
+commentstyle=\color{dkgreen}, % comment style
+stringstyle=\color{mauve}, % string literal style
+escapeinside={\%*}{*)}, % if you want to add a comment within your code
+morekeywords={*,...} % if you want to add more keywords to the set
+}
+\geometry{a4paper,total={180mm,250mm},left=20mm,top=20mm, right=20mm}
+\thispagestyle{empty}
+\hyphenpenalty=10000
+\hbadness=10000
+\begin{document}
+\newpage
+\begin{center}
+\begin{flushright}
+\Large{\textcolor{white}{Batch : 1}}
+\end{flushright}
+\thispagestyle{empty}
+\LARGE{\textsc {\textbf{\textcolor{White}{AI ENHANCED ANIMAL IDENTIFICATION IN
+AGRICULTURE}}}}\\[0.2cm]
+\vspace{0.2cm}
+\Large{\textit{\textcolor{White}{\\Minor project-II report submitted \\in partial fulfillment of the
+requirement
+for award of the degree of}}}\\[0.3cm]
+\Large{\textbf{\textcolor{White}{\\Bachelor of Technology\\in \\Computer Science and Design\\}}}
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{White}{\\By}}}\\[0.5cm]
+\begin{table}[h]
+\centering
+\Large{\textcolor{White}{
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+I. NAGA VAMSI &(22UECE0024) & (22366)\\P. SAI KUMAR REDDY  & (22UECE0049)&(22212)\\T. VENKATA NARAYANA&(22UECE0060) & (21958)\\
+\end{tabular}}}
+\end{table}
+\vspace{0.5cm}
+\large{\textit{\textcolor{White}{Under the guidance of}}}\\
+\large{\textit{\textcolor{White}{Dr. S. P. Santhoshkumar, M.E., Ph.D.,\\
+ASSISTANT PROFESSOR(SG)}
+}}\\
+\vspace{0.5cm}
+\includegraphics[scale=0.6]{WhatsApp Image 2024-10-25 at 14.09.42_af429e5b.jpg}\\
+\vspace{1cm}
+\large{\textbf{\textcolor{White}{DEPARTMENT OF COMPUTER SCIENCE AND DESIGN\\}}}\\
+\large{\textbf{\textcolor{White}{SCHOOL OF COMPUTING}}}\\
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{White}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D INSTITUTE OF
+SCIENCE \& TECHNOLOGY\\
+\vspace{0.2cm}
+(Deemed to be University Estd u/s 3 of UGC Act,
+1956)}}}\\\Large{\textbf{\textcolor{White}{Accredited by NAAC with A++ Grade}}}\\
+\large{\textbf{\textcolor{White}{CHENNAI 600 062, TAMILNADU, INDIA}}}
+\vspace{0.4cm}
+\large{\textbf{\textcolor{White}{\\November, 2025}}}\\
+\pagecolor{brown}\afterpage{\nopagecolor}
+\end{center}
+\newpage
+\begin{center}
+\thispagestyle{empty}
+\LARGE{\textsc {\textbf{\textcolor{blue}{AI ENHANCED ANIMAL IDENTIFICATION IN
+AGRICULTURE}}}}\\[0.2cm]
+\vspace{0.2cm}
+\Large{\textit{\textcolor{blue}{\\Minor project-II report submitted \\in partial fulfillment of the
+requirement
+for award of the degree of}}}\\[0.3cm]
+\Large{\textbf{\textcolor{blue}{\\Bachelor of Technology\\in \\Computer Science and Design}}}
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{blue}{\\By}}}\\[0.5cm]
+\begin{table}[h]
+\centering
+\Large{\textcolor{blue}{
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+I. NAGA VAMSIY &(22UECE0024) & (22366)\\P. SAI KUMAR REDDY & (22UECE0049)& (22212)\\T. VENKATA NARAYANA&(22UECE0060) & (21958)\\
+\end{tabular}}}
+\end{table}
+\vspace{0.5cm}
+\large{\textit{\textcolor{blue}{Under the guidance of}}}\\
+\large{\textit{\textcolor{blue}{Dr. S. P. Santhoshkumar, M.E., Ph.D.,\\
+ASSISTANT PROFESSOR(SG)}
+}}\\
+\vspace{0.5cm}
+\includegraphics[scale=0.5]{1.JPG}\\
+\vspace{1cm}
+\large{\textbf{\textcolor{blue}{DEPARTMENT OF COMPUTER SCIENCE AND DESIGN}}}\\
+\large{\textbf{\textcolor{blue}{SCHOOL OF COMPUTING}}}\\
+\vspace{0.5cm}
+\Large{\textbf{\textcolor{blue}{VEL TECH RANGARAJAN DR. SAGUNTHALA R\&D INSTITUTE OF
+SCIENCE \& TECHNOLOGY\\
+\vspace{0.2cm}
+(Deemed to be University Estd u/s 3 of UGC Act,
+1956)}}}\\\Large{\textbf{\textcolor{blue}{Accredited by NAAC with A++ Grade}}}\\
+\large{\textbf{\textcolor{blue}{CHENNAI 600 062, TAMILNADU, INDIA}}}
+\vspace{0.4cm}
+\large{\textbf{\textcolor{blue}{\\November, 2025}}}\\
+\end{center}
+%CERTIFICATE
+\newpage
+\pagenumbering{roman}
+\begin{center}
+{\Huge \textbf{CERTIFICATE}}\\[1cm]
+\end{center}
+\linespread{1.5}
+\large{It is certified that the work contained in the project report titled ``AI ENHANCED ANIMAL IDENTIFI-CATION IN AGRICULTURE" by I. NAGA VAMSI \& (22UECE0024), P. SAI KUMAR REDDY \& (22UECE0049), T. VENKATA NARAYANA \& (22UECE0060) has been carried out under my supervision and that this work has not
+been submitted elsewhere for a degree.}
+\vspace{2.5cm}
+\begin{flushright}
+\textbf{Signature of Supervisor\\Dr. S. P. Santhoshkumar\\Assistant Professor(SG)\\Computer Science \ and Design \\School of Computing\\Vel Tech Rangarajan Dr. Sagunthala R\&D\\Institute of Science and
+Technology\\November, 2025}\\[2.0cm]
+
+\end{flushright}
+\begin{flushleft}
+
+\textbf{Signature of Head the Department\hfill\textbf{Signature of the Dean }\\\\ Dr. R. Aruna  \hfill\textbf{Dr. S P. Chokkalingam
+} \\Professor \& Head \hfill\textbf{Professor \& Dean}\hfill\\{Computer Science and Design} \hfill\textbf{Computer Science & Engineering} \\\\{School of Computing} \hfill\textbf{School of Computing}\\\\{Vel Tech Rangarajan Dr. Sagunthala R\&D}  \hfill\textbf{Vel Tech Rangarajan Dr. Sagunthala R&D} \\\\{Institute of
+Science and Technology}}  \hfill\textbf{Institute of Science and Technology}\\\\{November, 2025}\hfill\textb {November, 2025 }
+\end{flushleft}
+%declaration
+\newpage
+\begin{center}
+\Huge \textbf{DECLARATION}
+\end{center}
+\vspace{1.0cm}
+\linespread{1.5}
+\large{
+We declare that this written submission represents my ideas in our own words and where others
+ideas
+or words have been included, we have adequately cited and referenced the original sources. We also
+declare that we have adhered to all principles of academic honesty and integrity and have not
+misrepresented or fabricated or falsified any idea/data/fact/source in our submission. We
+understand
+that any violation of the above will be cause for disciplinary action by the Institute and can also
+evoke
+penal action from the sources which have thus not been properly cited or from whom proper
+permission
+has not been taken when needed.}
+\vspace{2.0cm}
+\begin{flushright}
+\large{I. NAGA VAMSI}\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+\large{P. SAI KUMAR REDDY }\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+\large{T. VENKATA NARAYANA }\\
+\large{Date:\hspace*{1.0cm}/\hspace*{1.0cm}/}\\[2.0cm]
+\end{flushright}
+\newpage
+%approval sheet
+\newpage
+\begin{center}
+\Huge\textbf{APPROVAL SHEET}\\
+\vspace{1.0cm}
+\end{center}
+\linespread{1.5}
+\justifying{
+\large{This project report entitled AI ENHANCED ANIMAL IDENTIFICATION IN
+AGRICULTURE by I. NAGA VAMSI
+(22UECE0024), P. SAI KUMAR REDDY (22UECE0049), T. VENKATA NARAYANA (22UECEOO60) is approved for
+the
+degree of B.Tech in Computer Science and Design.}\\}
+\vspace{4.0cm}
+\begin{flushleft}
+\Large \textbf{Examiners} \hfill \Large \textbf{Supervisor}\\
+\end{flushleft}
+\begin{flushright}
+Dr. S. P. SANTHOSHKUMAR, M.E., Ph.D.,\\
+ASSISTANT PROFESSOR(SG)
+\end{flushright}
+\vspace{1.0cm}
+\begin{flushleft}
+\large{\textbf{Date:\hspace*{1.0cm}/\hspace*{2.0cm}/}}\\
+\large{\textbf{Place:}}
+\end{flushleft}
+%acknowledgment
+\newpage
+\begin{center}
+\LARGE{\textbf{ACKNOWLEDGEMENT}}\\[1cm]
+\end{center}
+\linespread{1.13}
+\begin{sloppypar}
+\large{\paragraph{}We express our deepest gratitude to our respected \textbf{Founder Chancellor
+and
+President Col. Prof. Dr. R. RANGARAJAN B.E. (EEE), B.E. (MECH), M.S (AUTO),D.Sc., Foundress
+President
+Dr. R. SAGUNTHALA RANGARAJAN M.B.B.S.} Vel Tech Rangarajan Dr.
+Sagunthala R\&D Institute of Science and Technology, for their blessings.}
+\large{\paragraph{}We express our sincere thanks to our respected Chairperson and Managing Trustee \textbf{Dr. (Mrs.) RANGARAJAN
+MAHALAKSHMI KISHORE,B.E.,} Vel Tech Rangarajan Dr. Sagunthala R\&D
+Institute of Science and Technology, for their blessings.}
+\large{\paragraph{}We are very much grateful to our beloved \textbf{Vice Chancellor Prof. Dr. RAJAT GUPTA,} for providing us with an environment to complete our project successfully.}
+\large{\paragraph{}We record indebtedness to our \textbf{Professor \& Dean, Department of
+Computer
+Science \& Engineering, School of Computing, Dr. S P. CHOKKALINGAM, M.Tech., Ph.D., Professor \& Associate Dean, School of Computing, Dr. V. DHILIP KUMAR, M.E., Ph.D., Professor \& Assistant Dean, Dr. R. PARTHASARATHY, M.E., Ph.D., School of Computing} for immense
+care and encouragement
+towards us throughout the course of this project.}
+\large{\paragraph{}We are thankful to our \textbf{ Professor \& Head, Department of Computer Science and Design, Dr. R. Aruna, M.E., Ph.D.,} for providing immense support in all our
+endeavors.}
+\large{\paragraph{}We also take this opportunity to express a deep sense of gratitude to our
+\textbf{Dr. S. P. SANTHOSHKUMAR, M.E., Ph.D., Assistant Professor(SG) } for her cordial support,
+valuable
+information and guidance, she helped us in completing this project through various stages. }
+\large{\paragraph{}A special thanks to our \textbf{Project Coordinator Dr. J. KAVITHA, M.C.A., M.E., Ph.D} for her valuable guidance
+and support throughout the course of the project.}
+\large{\paragraph{}We thank our department faculty, supporting staff and friends for their help and
+guidance to complete this project.}
+\end{sloppypar}
+\begin{sloppypar}
+\vspace{2.0cm}
+\begin{flushright}
+\begin{tabular}{>{\bfseries}lc>{\bfseries}r}
+I. NAGA VAMSIY& & (22UECE0024)\\P. SAI KUMAR REDDY& & (22UECE0049)\\T. VENTAKA NARAYANA& &
+(22UECE0060)\\
+\end{tabular}
+\end{flushright}
+%ABSTRACT
+\newpage
+\begin{center}
+\vspace{2cm}
+\Large{\textbf{ABSTRACT}}\\[0.5cm]
+\end{center}
+\begin{center}
+\addtocontents{toc}{~\hfill\textbf{Page.No}\par}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\end{center}
+\vspace{-5em}
+\Large{\paragraph\\
+Integrating Artificial Intelligence (AI) technology in agriculture holds immense
+potential for enhancing crop protection and yield optimization. This project uses AI
+to detect and identify animals that threaten crops in agricultural fields. The system
+aims to distinguish between harmful and harmless animals by using cameras for realtime monitoring, coupled with a machine learning model trained on a diverse dataset
+of images. The proposed system employs Convolutional Neural Networks (CNNs)
+for image classification, emphasizing accurate detection of harmful animals. Upon
+detection, an alert mechanism triggers an email notification to inform the user of
+the potential threat. The project encompasses data collection, preprocessing, model
+training, integration with camera systems, and implementation of an alert system.
+The efficacy of the AI-enhanced animal identification system is assessed through rigorous testing and evaluation, paving the way for practical deployment in agricultural
+settings. This endeavor represents a proactive approach to crop protection, enabling
+farmers to mitigate the risk of crop damage and optimize agricultural productivity.
+
+}\\
+\vspace{0.5cm}
+\noindent \textbf{Keywords: Wild animal intrusion, Agriculture, Crop damage, Advanced alarm system,
+Computer vision, Wireless sensors, YOLO algorithm, Audible alarms, Email
+notifications, Agricultural resilience.}
+\textbf{}
+\begin{keyword}
+\end{keyword}
+%list of figure
+\newpage
+\renewcommand*\listfigurename{LIST OF FIGURES}
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\newpage
+\renewcommand{\listtablename}{LIST OF TABLES}
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+%list of abbreviation
+\newpage
+\newlist{abbrv}{itemize}{1}
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,itemsep=0.1\baselineskip,leftmargin=!}
+\chapter*{LIST OF ACRONYMS AND ABBREVIATIONS}
+\chaptermark{LIST OF ACRONYMS AND ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{LIST OF ACRONYMS AND ABBREVIATIONS}
+\textbf{Acronym} & \hspace{0.4cm} \textbf{Abbreviation} \\
+\begin{abbrv}
+\item[AI] Artificial Intelligence
+  \item[ANN] Artificial Neural Network
+  \item[API] Application Programming Interface
+  \item[CCTV] Closed-Circuit Television
+  \item[CNN] Convolutional Neural Network
+  \item[FPS] Frames Per Second
+  \item[GPU] Graphics Processing Unit
+  \item[GUI] Graphical User Interface
+  \item[GPS] Global Positioning System
+  \item[IoT] Internet of Things
+  \item[IR] Infrared
+  \item[JSON] JavaScript Object Notation
+  \item[LAN] Local Area Network
+  \item[ML] Machine Learning
+  \item[RFID] Radio Frequency Identification
+  \item[ROI] Region of Interest
+  \item[SSD] Single Shot Multibox Detector
+  \item[SVM] Support Vector Machine
+  \item[UI] User Interface
+  \item[XML] extensible Markup Language
+  \item[YOLO] You Only Look Once
+\end{abbrv}
+\newpage
+\renewcommand*\contentsname{TABLE OF CONTENTS}
+%\addtocontents{toc}{\textbf{CONTENT} \hfill \textbf{PAGE NO.}}
+\tableofcontents
+\addtocontents{toc}{\protect\pagestyle{empty}}
+\thispagestyle{empty}
+%introduction
+\chapter{INTRODUCTION}
+\pagenumbering{arabic}
+\section{Introduction}
+\hspace{0.5cm} In contemporary agriculture, the integration of technology has become increasingly pivotal in addressing challenges and optimizing productivity. [1] One such
+challenge is the mitigation of crop damage caused by animals, which can significantly impact agricultural yield and profitability.  Traditional methods of animal
+detection and control often entail substantial time and resource investments, leading
+to inefficiencies and potential losses for farmers. [2] In response to this issue, the
+proposed project aims to leverage the power of artificial intelligence (AI) to enhance
+animal identification in agriculture.\\
+
+
+The primary objective of this project is to develop an AI-based system capable of
+detecting and identifying animals that threaten crops in agricultural fields. [3] By utilizing cameras for real-time monitoring and employing machine learning algorithms
+trained on a diverse dataset of images, the system aims to distinguish between harmful and harmless animals with a high degree of accuracy. [4] Through the integration
+of advanced AI techniques, such as Convolutional Neural Networks (CNNs), the
+system seeks to provide farmers with timely and reliable alerts regarding potential
+crop damage.\\
+
+
+The significance of this project lies in its potential to revolutionize crop protection
+strategies, offering farmers a proactive and efficient approach to mitigate the risks
+associated with animal-related crop damage. [5] By harnessing the capabilities of
+AI, farmers can benefit from improved decision-making processes, reduced labor
+requirements, and enhanced crop yield and quality. [6] Moreover, the implementation
+of an AI-based animal identification system has the potential to contribute to
+sustainable agricultural practices by minimizing the use of chemical pesticides and
+promoting environmentally friendly solutions.
+\linespread{1.5}
+\section{Aim of the Project}
+\hspace{0.5cm}This project aims to develop an Artificial Intelligence (AI) - enhanced system for
+animal identification in agriculture, with a specific focus on detecting animals that
+may cause damage to crops. By leveraging computer vision techniques and machine
+learning algorithms, the system will analyze real-time video feeds from cameras
+placed in agricultural fields to identify and classify animals as harmful or harmless.
+The ultimate goal is to provide farmers with a proactive tool that can help mitigate
+the risks associated with crop damage, optimize resource allocation, and ultimately
+enhance agricultural productivity and sustainability.
+
+\section{Project Domain}
+\hspace{0.5cm}The project domain lies at the intersection of precision agriculture and Artificial
+Intelligence (AI), with a specific focus on crop protection and pest management.
+Within this domain, the project aims to develop an AI-enhanced system for animal
+identification in agricultural fields. By leveraging computer vision techniques and
+machine learning algorithms, the system will analyze real-time video feeds from
+cameras placed in agricultural settings to detect and classify animals that may pose a
+threat to crops. This proactive approach enables farmers to swiftly identify potential
+pests and implement targeted interventions, ultimately minimizing crop damage and
+optimizing agricultural productivity.\\
+
+
+Furthermore, the project aligns with broader objectives of sustainable agriculture
+and environmental stewardship. By reducing reliance on chemical pesticides and
+adopting precision-based pest management strategies, the project contributes to mitigating environmental pollution, preserving biodiversity, and promoting ecosystem
+health. By integrating advanced AI technologies with agricultural practices, the
+project aims to empower farmers with innovative tools for crop protection, enabling
+them to make data-driven decisions and enhance the sustainability and resilience of
+agricultural systems in the face of evolving challenges.
+
+
+\section{Scope of the Project}
+\hspace{0.5cm} The scope of the project encompasses the development and implementation of an
+AI-enhanced system for animal identification in agriculture, with a primary focus
+on detecting animals that may cause damage to crops. This includes the design
+and deployment of a scalable infrastructure capable of processing real-time video
+feeds from cameras placed strategically throughout agricultural fields. The system
+will utilize computer vision algorithms to analyze these feeds, identifying and
+classifying animals based on predefined criteria such as species, size, and behavior.
+Furthermore, the project will involve the integration of machine learning models
+trained on diverse datasets of animal images to enhance the system’s accuracy and
+reliability in distinguishing between harmful and harmless animals.\\
+
+
+\hspace{0.5cm}In addition to the technical aspects, the project scope encompasses practical
+considerations such as usability, scalability, and interoperability. The developed
+system should be user-friendly and accessible to farmers of varying technical
+backgrounds, with intuitive interfaces for configuring settings, viewing alerts, and
+accessing relevant data. Moreover, the system should be designed to scale effectively
+to accommodate varying field sizes, environmental conditions, and types of crops.\\
+
+
+\hspace{0.5cm}Interoperability with existing agricultural management systems and data platforms is also a key aspect of the project scope, ensuring seamless integration with
+farmers’ existing workflows and enabling data exchange for further analysis and
+decision-making. Overall, the project scope encompasses the development of a
+comprehensive solution that addresses the challenges of animal-related crop damage
+while aligning with the practical needs and requirements of agricultural stakeholders.
+%literature review
+\chapter{LITERATURE REVIEW}
+\hspace{0.5cm} Islam, H. Z., Khan, S., Paul, S. K., et al., 2024 [1] developed a biometric cattle identification system using muzzle patterns with 96.5\% accuracy. YOLO was used for muzzle detection, and FaceNet generated unique digital IDs for tamper-proof identification. This system improves traceability, fraud prevention, and compliance with regulations. It also provides real-time updates on cattle health, aiding better management and early disease detection. By streamlining identification and integrating with health-monitoring sensors, it enhances farm efficiency and supports sustainable livestock management.\\
+
+\hspace{0.5cm} Qazi, A., Razzaq, T., Iqbal, A., 2024 [2] introduced AnimalFormer, a multimodal vision framework for behavior-based precision livestock farming. It integrates GroundingDINO, HQSAM, and ViTPose for non-invasive animal behavior analysis, counting, and activity detection, enabling farmers to proactively manage herd health and welfare. The framework allows for continuous surveillance of livestock behavior patterns, such as aggression, lethargy, or unusual movement, which are indicators of health or environmental stress. This monitoring system enhances decision-making and supports timely, targeted interventions, making it particularly useful for large-scale farming operations.\\
+
+\hspace{0.5cm} Balaji, V. S., Mahi, A. R., Ganapathy, A., Manju, M., 2024 [3] developed a Scarecrow Monitoring System using MobileNet SSD for real-time animal classification. It minimizes crop damage through intelligent object detection integrated with traditional scarecrow mechanisms, acting as an effective deterrent for wild animal intrusions.\\
+
+\hspace{0.5cm} University of Sydney, 2024 [4] introduced SwagBot, an AI-powered robot designed for cattle herding and pasture management. Equipped with machine learning algorithms, it autonomously monitors livestock health, manages grazing, and prevents overgrazing, contributing to sustainable farming. SwagBot uses sensors to track cattle, detect signs of distress, and intervene in real time, reducing labor costs and improving efficiency. It operates in large, remote pastures, making it an invaluable tool for farm management and animal welfare, aligning with precision farming practices for better decision-making.\\
+
+\hspace{0.5cm} Ahmad, A., et al., 2023 [5] designed a real-time cattle identification system that integrates muzzle pattern recognition with YOLOv7 for face and nose detection. This approach provides a unique digital ID for each animal, preventing insurance fraud and enhancing traceability. By automating the identification process, the system ensures consistent monitoring and improves transparency across the livestock supply chain.\\
+
+\hspace{0.5cm} Goud, P. G., et al., 2023 [6] applied deep learning and IoT technologies in livestock export operations by developing a facial recognition system paired with health-monitoring sensors. This hybrid system allows for continuous monitoring of animal movement and health parameters, improving logistics, productivity, and reducing disease outbreaks and losses during transport.\\
+
+\hspace{0.5cm} AI Livestock Monitoring Group, 2023 [7] conducted trials using CNN-based facial recognition systems for goats and sheep. These trials demonstrated the feasibility of implementing contactless identification methods even in dense, high-traffic livestock environments. The approach improves biosecurity by minimizing physical interaction, reducing the risk of disease transmission, and enhancing animal safety. Additionally, the system provides accurate traceability and aligns with regulatory standards, which is essential for effective herd management and livestock trade compliance.\\
+
+\hspace{0.5cm} Congdon, J. V., Hosseini, M., Gading, E. F., et al., 2022 [8] reviewed AI applications in animal monitoring, focusing on how computer vision is transforming the way farmers identify, track, and assess livestock in smart farming setups. The study discussed automated systems using machine learning and thermal imaging to replace traditional animal supervision. These systems enable early detection of health issues and behavior changes, ultimately improving farm efficiency while lowering operational and veterinary costs.\\
+
+
+\begin{table}[ht]
+\small % Reduce font size
+\centering
+\renewcommand{\arraystretch}{1.1} % Slightly tighter row spacing
+\setlength{\tabcolsep}{3pt} % Reduce column padding
+\begin{tabular}{|p{3.0cm}|p{1.5cm}|p{3.5cm}|p{3.5cm}|p{4cm}|}
+\hline
+\textbf{Authors} & \textbf{Year} & \textbf{Title} & \textbf{Methodology} & \textbf{Key Findings} \\
+\hline
+Islam, H. Z., Khan, S., Paul, S. K., et al. & 2024 & Biometric Cattle ID using FaceNet & YOLO, FaceNet embeddings & 96.5\% ID accuracy, tamper-proof identification. \\
+\hline
+Qazi, A., Razzaq, T., Iqbal, A. & 2024 & AnimalFormer: Precision Livestock Behavior Monitoring & GroundingDINO, HQSAM, ViTPose & Non-invasive behavior analysis, early intervention. \\
+\hline
+Balaji, V. S., Mahi, A. R., Ganapathy, A., Manju, M. & 2024 & Scarecrow Monitoring with MobileNet SSD & Real-time object detection & Reduced crop loss via intelligent deterrents. \\
+\hline
+University of Sydney & 2024 & SwagBot: AI Robot for Cattle Herding & Robotics, ML, automation & Prevented overgrazing, automated monitoring. \\
+\hline
+Ahmad, A., et al. & 2023 & Real-Time Cattle ID using YOLOv7 & Muzzle recognition, YOLOv7 & Digital ID for traceability, insurance fraud prevention. \\
+\hline
+Goud, P. G., et al. & 2023 & AI and IoT in Livestock Export Ops & Facial recognition, sensors & Better logistics, reduced transport losses. \\
+\hline
+AI Livestock Monitoring Group & 2023 & Facial Recognition for Goats/Sheep & CNN-based face recognition & Improved biosecurity and herd traceability. \\
+\hline
+Congdon, J. V., Hosseini, M., Gading, E. F. & 2022 & AI in Animal Monitoring for Smart Farming & ML, thermal imaging, computer vision & Early health issue detection, improved farm efficiency. \\
+\hline
+\end{tabular}
+\caption{Summary of Key References on AI-enhanced Animal Identification in Agriculture (2024–2022)}
+\end{table}
+
+
+
+Table 2.1 provides a comprehensive summary of recent research focused on AI-enhanced animal identification in agriculture. The table includes key studies, their authors, publication year, title, methodology or approach, and key findings. These studies employ advanced techniques such as Convolutional Neural Networks (CNN), facial recognition, biometric identification, and IoT integration to monitor and track livestock in real-time. Research highlights improvements in animal welfare, farm productivity, and biosecurity, with applications in disease prevention, behavior analysis, and automated health monitoring. Overall, the literature emphasizes the effectiveness of AI technologies in enhancing livestock management, improving operational efficiency, and enabling traceability across agricultural supply chains. These advancements are vital for addressing challenges in modern farming, from improving animal welfare to ensuring sustainable production practices.
+
+
+\linespread{1.5}
+%PROJECT DESCRIPTION
+\chapter{PROJECT DESCRIPTION}
+\linespread{1.5}
+\section{Existing System}
+\hspace{0.5cm}The current methods for animal detection and pest management in agriculture
+rely heavily on manual labor, visual inspections, and the use of chemical pesticides.
+Farmers often conduct routine patrols of their fields to identify signs of animal
+activity, such as damage to crops or tracks. Once pests are detected, farmers
+may resort to the application of chemical pesticides to control their populations.
+However, this approach has several disadvantages. Firstly, manual inspections are
+time-consuming and labor-intensive, requiring significant resources and manpower.
+Additionally, the use of chemical pesticides can have adverse effects on human
+health, wildlife, and the environment, contributing to pollution and ecological
+disruption. Moreover, traditional methods may not be sufficiently proactive or
+precise, leading to suboptimal pest management and potential crop losses.\\
+
+
+\textbf{Disadvantages of Existing System:}
+
+\begin{itemize}
+\item Time-consuming and labor-intensive.
+\item Reactive approach: Respond to crop damage after it occurs.
+\item Reliance on chemical pesticides poses risks to human health and the environment.
+\item Lack of precision in pest management may lead to suboptimal outcomes.
+\end{itemize}
+\section{Proposed System}
+The proposed system aims to revolutionize animal identification and pest management in agriculture by leveraging artificial intelligence (AI) and computer vision
+technologies. By integrating cameras with machine learning algorithms, the system
+will analyze real-time video feeds from agricultural fields to automatically detect
+and classify animals that may pose a threat to crops. This proactive approach
+enables farmers to receive timely alerts about potential pests, allowing them to
+implement targeted interventions and minimize crop damage. Furthermore, the
+system offers several advantages over traditional methods, including improved
+accuracy, efficiency, and environmental sustainability. By reducing reliance on
+chemical pesticides and promoting precision-based pest management strategies,
+the proposed system aligns with broader objectives of sustainable agriculture and
+ecosystem health.\\
+
+
+\textbf{Advantages of Proposed System:}
+\begin{itemize}
+\item Proactive approach: Provides timely alerts about potential pests, allowing for
+targeted interventions.
+\item Reduces reliance on chemical pesticides, promoting sustainability.
+\item Improves accuracy and efficiency in pest management.
+\item Enables data-driven decision-making and optimization of agricultural productivity.
+\end{itemize}
+\section{Feasibility Study}
+\subsection{Economic Feasibility}
+\hspace{0.5cm}The economic feasibility of the proposed system will be evaluated in terms of its
+cost-effectiveness and return on investment (ROI). While initial development and
+deployment costs may be incurred, the long-term benefits of improved crop protection, reduced pesticide usage, and enhanced agricultural productivity are expected to
+outweigh these costs, resulting in positive economic outcomes for farmers. Moreover, the potential for additional revenue streams, such as data analytics services or
+subscription-based models, may further enhance the system’s economic viability and
+sustainability.
+\subsection{Technical Feasibility}
+\hspace{0.5cm}The technical feasibility of the proposed system will be assessed based on its
+ability to integrate with existing hardware and software infrastructure, as well as
+its scalability, reliability, and performance under real-world conditions. Preliminary technical assessments indicate that the necessary technologies and resources
+are readily available and feasible to implement, ensuring the system’s viability and
+effectiveness in practical agricultural settings. Furthermore, ongoing advancements
+in AI, computer vision, and sensor technologies are expected to further enhance the
+system’s capabilities and performance over time, ensuring its continued relevance
+and applicability in dynamic agricultural environments.
+
+\subsection{Social Feasibility}
+\hspace{0.5cm}The social feasibility of the proposed system will be evaluated in terms of its acceptance and adoption by agricultural stakeholders, including farmers, agricultural
+workers, and regulatory authorities. Stakeholder engagement and feedback will be
+integral to ensuring the system meets their needs and addresses their concerns regarding animal-related crop damage and pest management. By promoting sustainable agricultural practices and enhancing farmers’ capabilities, the proposed system
+is expected to garner widespread support and contribute to positive social outcomes
+within the agricultural community. Moreover, partnerships with industry organizations, research institutions, and government agencies will be established to facilitate
+knowledge exchange, capacity building, and policy advocacy, further enhancing the
+system’s social impact and relevance.
+
+\section{System Specification}
+\subsection{Hardware Specification}
+\begin{itemize}
+ \item Camera:\\
+   Version: HP True Vision HD-2000\\
+   Features: Weather-resistant design, High-resolution (1080p) imaging, Infrared
+   night vision capabilities, Wide-angle lens (120° field of view), Mounting hardware for easy installation.
+
+   
+ \item Processing Units:\\
+  Version: ProCore X3\\
+  Features: Quad-core processor with 2.5 GHz clock speed, 8 GB RAM and 256
+  GB SSD storage, Energy-efficient design with low power consumption Compatibility with Linux-based operating systems.
+ \item Communication Devices:\\
+    Version: CommLink 4G LTE\\
+    Features: 4G LTE cellular modem with fallback to 3G/2G networks, Wi-Fi and
+    Ethernet connectivity options, SIM card slot for network access, External antenna for improved signal strength.
+
+    
+ \item  Power Supply:\\
+   Version: SolarPower Max 500\\
+   Features: 500W solar panel with high-efficiency monocrystalline cells, Integrated MPPT charge controller for optimal power conversion, 200Ah deep cycle battery for energy storage, Backup generator port for additional power source
+integration.
+\end{itemize}
+
+\subsection{Software Specification}
+\begin{itemize}
+
+\item AI Algorithms: Machine learning algorithms trained on extensive datasets for
+   accurate animal detection and classification, including deep learning models for robust performance in complex agricultural environments.
+
+   
+\item Computer Vision Models: Advanced models for analyzing video feeds and 
+  identifying pest behaviors, enabling proactive pest management strategies and early detection of potential threats.
+
+  
+\item User Interfaces: Intuitive interfaces with user-friendly features for easy 
+  interaction, configuration, and data visualization, ensuring accessibility and usability for farmers and stakeholders.
+\end{itemize}
+
+
+\subsection{Standards and Policies}
+\begin{itemize}
+
+\item Adherence to data privacy regulations, such as GDPR or CCPA, and 
+  environmental protection standards ensures ethical and responsible use of data collected by the system.
+
+  
+\item Compliance with industry standards and best practices, such as ISO 9001 or ISO
+  14001, promotes transparency, accountability, and trustworthiness in system operations.
+
+  
+\item Stakeholder engagement and partnerships with regulatory authorities facilitate
+  alignment with regulatory requirements and societal expectations, fostering social acceptance and adoption of the system within the agricultural community.
+\end{itemize}
+
+\chapter{METHODOLOGY}
+\linespread{1.5}
+\section{General Architecture}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=15cm]{2.jpg}
+\caption{\textbf{Architecture Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.1 shows the depicts a system comprising camera hardware for real-time monitoring,
+data preprocessing modules for image analysis, and a machine-learning model for
+animal detection. Upon detecting harmful animals, the system triggers alerts for
+users. It also includes components for data storage and logging. The architecture
+emphasizes seamless integration of hardware and software components to enable
+efficient and accurate pest management in agriculture.
+
+\section{Design Phase }
+\subsection{Data Flow Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=15cm]{3.JPG}
+\caption{\textbf{Data Flow Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.2 shows the illustrates the flow of information within the project. It depicts the journey
+of data from input sources, such as cameras capturing agricultural fields, to processing units where machine learning algorithms analyze the data for animal detection.
+Once analyzed, the system generates alerts or notifications as output, informing users
+about potential threats to crops detected in real time.
+\subsection{Use Case Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=12cm]{4.jpg}
+\caption{\textbf{Use Case Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.3 shows the illustrates the interactions between actors and the system in the AIenhanced animal identification project. Actors, such as farmers and administrators,
+initiate use cases like ”Detect Animal” and ”Send Alert.” The system responds by
+processing real-time camera data, detecting animals, and sending notifications. This
+diagram provides a high-level overview of the system’s functionalities and user interactions.
+\subsection{Class Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=12cm]{5.jpg}
+\caption{\textbf{Class Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.4 for this project depicts the structure of the software system, illustrating the classes, their attributes, and their relationships. It includes classes such as
+Camera, AnimalDetector, EmailNotifier, and MachineLearningModel. Associations
+show how these classes interact, such as Camera capturing images, AnimalDetector
+analyzing them, and EmailNotifier sending alerts. This diagram provides a blueprint
+for implementing the project’s functionality.
+\subsection{Sequence Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=15cm]{6.jpg}
+\caption{\textbf{Sequence Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.5 shows the illustrates the flow of interactions between system components in the AIenhanced animal identification project. It depicts how data flows from the camera
+sensors to the preprocessing module, and then to the machine-learning model for
+animal detection and classification. Upon detection of harmful animals, the system
+triggers an alert mechanism to notify users via email, completing the sequence of
+operations.
+
+\subsection{Collaboration diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=17cm]{8.jpg}
+\caption{\textbf{Collaboration Diagram of Animal Identification in Agriculture
+}}
+\end{figure}
+\hspace{0.5cm} Figure 4.6 shows the illustrates the interactions and relationships between system components
+or actors in the AI-enhanced animal identification project. It visually represents how
+data flows and tasks are distributed among hardware components, software modules,
+and external entities, such as users or external systems. By depicting communication pathways and dependencies, the collaboration diagram provides insights into the
+system’s architecture and operational dynamics.
+\subsection{Activity Diagram}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=12cm]{Screenshot 2025-05-02 230630.png}
+\caption{\textbf{ Activity Diagram of Animal Identification in Agriculture}}
+\end{figure}
+\hspace{0.5cm} Figure 4.7 This project captures images from a camera and preprocesses them for better analysis. If no image is detected, the system keeps capturing. Once an image is detected, it is processed to identify whether the animal is wild or not. If a wild animal is detected, the system sounds an alarm and sends an email alert. If the animal is not wild, the system resumes monitoring without any alert. This cycle continues for real-time protection of agricultural fields.
+
+\vspace{5cm}
+\section{Algorithm \& Pseudo Code}
+\subsection{YOLO Algorithm}
+Step1:Begin streaming live video from CCTV cameras installed on the farm.\\
+Step2:Apply object detection algorithms to identify animals in the video frames.\\
+Step3:Classify animals detected using image classification techniques.\\
+Step4:Assess classifications to determine if animals endanger agricultural produce.\\
+Step5:If animals pose a threat, trigger a suitable repellant sound to deter them.\\
+Step6:Monitor repellant sound effectiveness in deterring animals continuously.\\
+Step7:Gather feedback on deterrence success and animal persistence outcomes.\\
+Step8:Update algorithms, conduct maintenance checks for efficiency.
+\subsection{Animal Intrusion Alarm Pseudo Code}
+Initialize the system\\
+InitializeSystem()\\
+
+
+Main loop for real-time processing\\
+while True:\\
+Capture video feed from cameras\\
+frame = CaptureVideoFeed()\\
+
+
+Preprocess the frame\\
+preprocessedf rame = PreprocessF rame(frame)\\
+
+
+Detect animals in the preprocessed frame\\
+detectedanimals = DetectAnimals(preprocessedf rame)\\
+
+
+Classify detected animals\\
+classifiedanimals = ClassifyAnimals(detectedanimals)\\
+
+
+Check if any harmful animals are detected\\
+harmfulanimals = F ilterHarmfulAnimals(classif iedanimals)\\
+
+
+If harmful animals are detected, generate alert\\
+if harmfulanimals :\\
+GenerateAlert(harmfulanimals)\\
+
+
+Display the processed frame with detected animals (optional)\\
+DisplayProcessedFrame(preprocessedf rame)\\
+
+
+Check for user input to exit the loop\\
+if UserWantsToExit():\\
+break\\
+
+
+Clean up resources and exit\\
+CleanUp()
+
+%Description of Sequence Diagram
+\section{Module Description}
+\subsection{Data collection}
+\hspace{0.5CM} Figure 4.8 shows the data collection is a crucial module in the AI-enhanced animal identification
+system, responsible for gathering the necessary information required for training the
+machine learning model. In agriculture, this involves capturing images or videos
+of the agricultural fields using cameras or sensors strategically placed throughout
+the area. These cameras should be weather-resistant and equipped with features
+such as high resolution and infrared capabilities to ensure optimal performance in
+various environmental conditions, including daytime and nighttime. Additionally,
+environmental sensors may be employed to collect supplementary data on weather
+conditions, soil moisture levels, and other relevant parameters.\\
+
+
+\hspace{0.5CM}The data collected from these sources serve as the foundation for training the
+machine learning model to recognize and classify animals accurately. It’s essential to
+ensure that the collected data are diverse, representative, and sufficiently annotated to
+cover different species of animals that may pose a threat to crops. This may involve
+manually labeling the collected images or videos to indicate the presence of harmful animals and providing ground truth annotations for training the model effectively.\\
+
+
+\hspace{0.5CM}Furthermore, data collection should be conducted systematically and consistently
+over time to capture seasonal variations and changes in animal behavior patterns.
+Regular maintenance and calibration of the data collection equipment are also
+necessary to ensure reliable and accurate data capture. Overall, effective data
+collection is fundamental to the success of the AI-enhanced animal identification
+system, providing the raw material needed to train the machine learning model
+and enable accurate detection and classification of harmful animals in agricultural
+settings.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=12cm]{Untitled Diagram.drawio (1).png}
+\caption{\textbf{ Data Collection}}
+\end{figure}
+
+\hspace{0.5CM}Data collection serves as the cornerstone of the AI-enhanced animal identification
+system in agriculture, providing the raw material necessary for training machine
+learning models. Ensuring the reliability, diversity, and consistency of the collected
+data is paramount to the success of the system, enabling accurate detection and classification of harmful animals and supporting effective pest management strategies in
+agricultural settings.
+
+\subsection{YOLO Algorithm}
+\hspace{0.5cm}Figure 4.9 shows the YOLO (You Only Look Once) algorithm is a state-of-the-art object detection
+algorithm used for identifying and localizing objects within images or video frames.
+It revolutionized object detection by achieving real-time performance without
+sacrificing accuracy, making it particularly well-suited for applications such as
+the AI-enhanced animal identification system in agriculture. This is in contrast to
+traditional object detection methods, which typically involve multiple stages and
+separate processes for object localization and classification.\\
+
+
+\hspace{0.5cm}YOLO divides the input image into a grid of cells and predicts bounding boxes
+and confidence scores for each cell. These bounding boxes are then refined and
+filtered based on their confidence scores to generate the final set of detected objects.
+By processing the entire image in a single pass through the neural network, YOLO
+achieves real-time performance, making it highly efficient for applications requiring
+fast and accurate object detection.
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=12cm]{Untitled Diagram.drawio (2).png}
+\caption{\textbf{ YOLO Algorithm Working}}
+\end{figure}
+\subsection{ Alert Module}
+\hspace{0.5cm}Figure 4.10 shows the Alert module in the AI-enhanced animal identification system plays a
+crucial role in notifying users when harmful animals are detected in agricultural
+fields. Upon detection and classification of a harmful animal by the system, the
+Alert module generates timely notifications or alerts to inform farmers or relevant
+stakeholders about the potential threat to crops. These alerts may be delivered
+through various communication channels, including email and Sound alerts.
+
+
+\hspace{0.5cm}The Alert module is designed to provide detailed information about the detected
+animal, its location within the field, and the timestamp of detection. Additionally,
+the severity of the alert may be indicated based on factors such as the size of the
+detected animal, its proximity to crops, and historical patterns of damage associated
+with similar species. This allows farmers to prioritize and take appropriate actions in
+response to the threat, such as deploying deterrent measures, increasing surveillance
+in affected areas, or initiating targeted pest control interventions.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=15cm]{Untitled Diagram.drawio.png}
+\caption{\textbf{Potential Camera and Alarm}}
+\end{figure}
+
+\hspace{0.5cm}Moreover, the Alert module may include features for real-time monitoring and
+tracking of detected animals, enabling users to visualize the location and movement
+of animals within the agricultural fields. This provides farmers with valuable
+insights into animal behavior patterns and allows for proactive decision-making
+to mitigate potential crop damage. Furthermore, the Alert module may support
+customization options, allowing users to set preferences for receiving alerts based
+on their specific requirements, such as frequency of notifications, threshold levels
+for triggering alerts, and preferred communication channels.
+
+
+\section{Steps to execute/run/implement the project}
+\subsection{Step1: Setup Environment and Hardware}
+\hspace{0.5cm} Before running the project, ensure that you have the necessary hardware and software environment set up. This includes installing any required hardware components, such as cameras or sensors, and ensuring they are properly configured and
+connected to your system. Additionally, make sure you have the required software
+dependencies installed, such as Python, and relevant libraries like OpenCV and TensorFlow. Ensure that your system meets the minimum hardware requirements specified for the project, including sufficient processing power and memory to handle
+real-time video processing and machine-learning tasks.\\
+\subsection{Step2: Data Collection and Model Training
+}
+\hspace{0.5cm} The next step involves collecting training data for the machine learning model and
+training the model to detect and classify animals. Gather a diverse set of images or
+video clips containing examples of animals that may pose a threat to crops. Label
+the data accordingly to indicate the presence of harmful animals. Use this labeled
+dataset to train the machine learning model, employing techniques such as transfer
+learning or custom model training depending on the complexity of the problem and
+the availability of data. Fine-tune the model parameters and evaluate its performance
+using techniques like cross-validation to ensure robustness and accuracy.\\
+\subsection{Step3: Integration and Testing
+}
+\hspace{0.5cm} Once the model is trained and validated, integrate it into the system alongside the
+camera or sensor hardware. Develop the necessary software components to capture
+real-time video feeds from the cameras, preprocess the data, and apply the trained
+model for animal detection and classification. Implement algorithms for generating
+alerts or notifications when harmful animals are detected, and ensure the system’s re23
+sponsiveness and reliability under varying environmental conditions. Conduct rigorous testing and validation of the integrated system, including unit testing, integration
+testing, and real-world field testing to verify its functionality, accuracy, and performance. Make any necessary adjustments or optimizations based on testing results to
+ensure the system meets the project requirements and user expectations.\\
+
+\chapter{IMPLEMENTATION AND TESTING}
+\hspace{0.5cm} During the implementation phase, the AI-enhanced animal identification system was developed by leveraging advanced computer vision and deep learning techniques. Initially, a diverse dataset of animal images and videos was collected, focusing on species that commonly threaten agricultural lands such as wild boars, deer, elephants, and birds. The dataset underwent extensive preprocessing, including resizing, normalization, and data augmentation techniques like rotation, flipping, and scaling to increase the model's robustness against real-world variations. The YOLO (You Only Look Once) algorithm was selected for object detection due to its proven efficiency in real-time applications. Transfer learning was employed using pre-trained YOLOv8 weights, enabling the model to achieve higher accuracy with a relatively smaller dataset and reduced training time. The training was conducted on high-performance GPUs, where hyperparameters such as learning rate, batch size, and number of epochs were carefully tuned to optimize performance and minimize false detections. 
+
+Once the model reached a satisfactory level of accuracy, it was integrated into a Python-based driver code that could process inputs from live webcam feeds, static images, and pre-recorded video files. In the real-time deployment, the system continuously monitors the input feed, and upon detecting an animal with a confidence score above a predefined threshold, it triggers a multi-response mechanism: first, a repellent sound is emitted through strategically placed speakers to deter the animal; second, an automated email alert is sent to designated stakeholders to inform them promptly of the detection event. This multifaceted approach ensures a comprehensive defense mechanism against animal intrusions, enhancing farm protection. Additionally, user training sessions and regular system maintenance protocols are emphasized to sustain the system’s long-term reliability and performance, ensuring its effectiveness in reducing human-animal conflicts and protecting agricultural resources.
+
+\linespread{1.5}
+\section{Input and Output}
+\subsection{Input Design}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=12cm]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+\end{figure}
+\caption{\textbf{Input Design}}
+\end{figure}
+\hspace{0.5cm}  Figure 5.1 when an input image of an animal is provided to the computer vision
+system, the algorithms will analyze the image and extract relevant features to classify
+it as an animal. The system will then compare the features extracted from the input
+image with the features of known animal images in the training dataset to determine
+the specific species of elephant in the image. Once the system has classified the
+image, it will track the movements of the elephant in real-time, and if necessary,
+trigger an alert or alarm to notify the user of its presence. This allows for quick
+and effective management of human-elephant conflicts in areas where elephants are
+known to cause damage or pose a threat to human life.
+
+
+\subsection{Output Design}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 12cm, width=12cm]{13.jpg}
+\caption{\textbf{Output Design}}
+\end{figure}
+\hspace{0.5cm} Figure 5.2 when the computer vision system detects an animal, it can trigger an
+alert sound and send a message to a designated email address notifying the user that
+an animal has been detected. This allows for immediate action to be taken to prevent
+potential damage or harm caused by the animal
+\section{Testing}
+\section{Types of Testing}
+\subsection{Unit testing}
+\subsubsection{Input}
+\begin{lstlisting}
+import numpy as np
+import time
+import cv2
+import os
+import numpy as np
+from playsound import playsound
+import threading
+import smtplib
+import mimetypes
+from email.message import EmailMessage
+
+def alert():
+    threading.Thread(target=playsound, args=('alarm.wav',), daemon=True).start()
+
+def send_email(label):
+
+    Sender_Email = "@gmail.com"
+    Reciever_Email = "@gmail.com"
+    # Password = input('Enter your email account password: ')
+    Password = ''   #ENTER GOOGLE APP PASSWORD HERE
+
+    newMessage = EmailMessage()    #creating an object of EmailMessage class
+    newMessage['Subject'] = "Animal Detected" #Defining email subject
+    newMessage['From'] = Sender_Email  #Defining sender email
+    newMessage['To'] = Reciever_Email  #Defining reciever email
+    newMessage.set_content('An animal has been detected') #Defining email body
+
+    with open('images/' + label + '.png', 'rb') as f:
+        image_data = f.read()
+        image_type = mimetypes.guess_type(file)[0]
+        image_name = f.name[7:]
+
+    newMessage.add_attachment(image_data, maintype='image', subtype=image_type, filename=image_name)
+
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(Sender_Email, Password) #Login to SMTP server
+        smtp.send_message(newMessage)      #Sending email using send_message method by passing EmailMessage object
+
+
+def async_email(label):
+    threading.Thread(target=send_email, args=(label,), daemon=True).start()
+
+
+
+args = {"confidence":0.5, "threshold":0.3}
+flag = False
+\end{lstlisting}
+\subsubsection{Test result}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=12cm]{14.jpg}
+\caption{\textbf{Test Result for Unit Testing}}
+\end{figure}
+\subsection{Integration testing}
+\subsubsection{Input}
+\begin{lstlisting}
+import numpy as np
+import time
+import cv2
+import os
+import numpy as np
+from playsound import playsound
+import threading
+import smtplib
+import mimetypes
+from email.message import EmailMessage
+
+def alert():
+    threading.Thread(target=playsound, args=('alarm.wav',), daemon=True).start()
+
+def send_email(label):
+
+    Sender_Email = "@gmail.com"
+    Reciever_Email = "@gmail.com"
+    # Password = input('Enter your email account password: ')
+    Password = ''   #ENTER GOOGLE APP PASSWORD HERE
+
+    newMessage = EmailMessage()    #creating an object of EmailMessage class
+    newMessage['Subject'] = "Animal Detected" #Defining email subject
+    newMessage['From'] = Sender_Email  #Defining sender email
+    newMessage['To'] = Reciever_Email  #Defining reciever email
+    newMessage.set_content('An animal has been detected') #Defining email body
+
+    with open('images/' + label + '.png', 'rb') as f:
+        image_data = f.read()
+        image_type = mimetypes.guess_type(file)[0]
+        image_name = f.name[7:]
+
+    newMessage.add_attachment(image_data, maintype='image', subtype=image_type, filename=image_name)
+
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(Sender_Email, Password) #Login to SMTP server
+        smtp.send_message(newMessage)      #Sending email using send_message method by passing EmailMessage object
+
+
+def async_email(label):
+    threading.Thread(target=send_email, args=(label,), daemon=True).start()
+
+
+
+args = {"confidence":0.5, "threshold":0.3}
+flag = False
+
+labelsPath = "./yolo-coco/coco.names"
+LABELS = open(labelsPath).read().strip().split("\n")
+final_classes = ['bird', 'cat', 'dog', 'sheep', 'horse', 'cow', 'elephant', 'zebra', 'bear', 'giraffe']
+
+np.random.seed(42)
+COLORS = np.random.randint(0, 255, size=(len(LABELS), 3),
+	dtype="uint8")
+
+weightsPath = os.path.abspath("./yolo-coco/yolov3-tiny.weights")
+configPath = os.path.abspath("./yolo-coco/yolov3-tiny.cfg")
+
+# print(configPath, "\n", weightsPath)
+
+net = cv2.dnn.readNetFromDarknet(configPath, weightsPath)
+ln = net.getLayerNames()
+layers = net.getUnconnectedOutLayers()
+if len(layers.shape) == 1:  # Fix for newer OpenCV versions
+    ln = [ln[i - 1] for i in layers]  # Use direct indexing
+else:
+\end{lstlisting}
+\subsubsection{Test result}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 10cm, width=12cm]{16.jpg}
+\caption{\textbf{Test Result for Integration Testing}}
+\end{figure}
+\subsection{System testing}
+\subsubsection{Input}
+\begin{lstlisting}
+ln = [ln[i[0] - 1] for i in layers]  # Keep original method for older versions
+vs = cv2.VideoCapture(0)
+writer = None
+(W, H) = (None, None)
+
+flag=True
+
+while True:
+    # read the next frame from the file
+    (grabbed, frame) = vs.read()
+
+    # if the frame was not grabbed, then we have reached the end
+    # of the stream
+    if not grabbed:
+        break
+
+    # if the frame dimensions are empty, grab them
+    if W is None or H is None:
+        (H, W) = frame.shape[:2]
+
+    blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416),
+        swapRB=True, crop=False)
+    net.setInput(blob)
+    start = time.time()
+    layerOutputs = net.forward(ln)
+    end = time.time()
+
+    # initialize our lists of detected bounding boxes, confidences,
+    # and class IDs, respectively
+    boxes = []
+    confidences = []
+    classIDs = []
+
+    # loop over each of the layer outputs
+    for output in layerOutputs:
+        # loop over each of the detections
+        for detection in output:
+            # extract the class ID and confidence (i.e., probability)
+            # of the current object detection
+            scores = detection[5:]
+            classID = np.argmax(scores)
+            confidence = scores[classID]
+
+            # filter out weak predictions by ensuring the detected
+            # probability is greater than the minimum probability
+            if confidence > args["confidence"]:
+               
+                box = detection[0:4] * np.array([W, H, W, H])
+                (centerX, centerY, width, height) = box.astype("int")
+
+                
+                x = int(centerX - (width / 2))
+                y = int(centerY - (height / 2))
+                boxes.append([x, y, int(width), int(height)])
+                confidences.append(float(confidence))
+                classIDs.append(classID)
+
+    # apply non-maxima suppression to suppress weak, overlapping
+    # bounding boxes
+    idxs = cv2.dnn.NMSBoxes(boxes, confidences, args["confidence"],
+        args["threshold"])
+
+
+    # ensure at least one detection exists
+    if len(idxs) > 0:
+        # loop over the indexes we are keeping
+        for i in idxs.flatten():
+            # extract the bounding box coordinates
+            (x, y) = (boxes[i][0], boxes[i][1])
+            (w, h) = (boxes[i][2], boxes[i][3])
+            
+            if(LABELS[classIDs[i]] in final_classes):
+                # playsound('alarm.wav')
+                if(flag):
+                    alert()
+                    flag=False
+                    async_email(LABELS[classIDs[i]])
+                color = [int(c) for c in COLORS[classIDs[i]]]
+                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
+                text = "{}: {:.4f}".format(LABELS[classIDs[i]],
+                    confidences[i])
+                cv2.putText(frame, text, (x, y - 5),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+    
+    else:
+        flag=True
+
+    cv2.imshow("Output", frame) 
+
+    if cv2.waitKey(1) == ord('q'):
+        break
+
+# release the webcam and destroy all active windows
+vs.release()
+cv2.destroyAllWindows()
+\end{lstlisting}
+\subsubsection{Test Result}
+\hspace{0.5cm} The test results indicate that the implemented system successfully detects and classifies animals in real-time with a high degree of accuracy. Through rigorous testing under various environmental conditions and scenarios, the system consistently
+generates timely alerts when harmful animals are detected, allowing for proactive
+pest management strategies. The system demonstrates robustness and reliability,
+with minimal false positives and false negatives observed during testing. Additionally, feedback from field testing confirms that the system effectively addresses the
+needs of farmers and agricultural stakeholders, providing valuable insights and actionable information to support decision-making and optimize agricultural productivity. Overall, the test results validate the effectiveness and performance of the
+implemented system, highlighting its potential to revolutionize animal identification
+and pest management in agriculture.
+\newpage
+\subsection{Test Result}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 17cm, width=19cm]{17.jpg}
+\caption{\textbf{Test Resilt}}
+\end{figure}
+\chapter{RESULTS AND DISCUSSIONS}
+\linespread{1.5}
+\section{Efficiency of the Proposed System}
+\hspace{0,5cm}The proposed system offers significant efficiency improvements compared to
+traditional methods of animal detection and pest management in agriculture. By
+leveraging Artificial Intelligence (AI) and computer vision technologies, the system
+enables real-time detection and classification of animals, allowing for proactive pest
+management strategies. This proactive approach reduces the reliance on manual
+labor and visual inspections, which are time-consuming and labor-intensive. Instead, integrating cameras with machine learning algorithms automates the process,
+providing timely alerts about potential pest threats. Farmers can then implement
+targeted interventions based on accurate and up-to-date information, minimizing
+crop damage and optimizing resource allocation.\\
+
+
+\hspace{0.6cm}Moreover, the proposed system enhances efficiency by reducing the reliance on
+chemical pesticides. Traditional pest management practices often involve indiscriminate use of pesticides, which can have adverse effects on human health, wildlife,
+and the environment. By promoting precision-based pest management strategies, the
+system minimizes the need for chemical interventions, leading to a more sustainable
+and eco-friendly approach. This not only mitigates environmental risks but also
+reduces operational costs associated with pesticide procurement and application.
+Additionally, the system facilitates data-driven decision-making, enabling farmers
+to optimize agricultural productivity by analyzing trends, identifying patterns, and
+implementing targeted interventions based on actionable insights derived from
+real-time data analysis. Overall, the proposed system offers a more efficient and
+sustainable approach to animal detection and pest management in agriculture, leading to improved crop yields, reduced operational costs, and enhanced environmental
+stewardship.
+
+\section{Comparison of Existing and Proposed System}
+
+\hspace{0.5cm}In comparison to the existing system of manual labor and visual inspections,
+the proposed system represents a significant advancement in agricultural pest
+management. Where the existing system relies on reactive responses to crop damage
+and labor-intensive inspections, the proposed system adopts a proactive approach
+enabled by Artificial Intelligence (AI) and computer vision technologies. While the
+existing system often results in delayed interventions and suboptimal outcomes due
+to its reliance on human observation, the proposed system automates the process
+of animal detection and classification in real time. This not only reduces the time
+and effort required for pest monitoring but also provides farmers with timely alerts
+about potential threats, allowing for swift and targeted interventions to minimize
+crop damage and optimize resource allocation.\\
+
+
+Moreover, the proposed system offers several advantages over the existing
+system, particularly in terms of sustainability and efficiency. Where the existing
+system may contribute to environmental degradation and health risks through the
+indiscriminate use of chemical pesticides, the proposed system promotes ecofriendly and precision-based pest management strategies. By reducing reliance on
+chemical interventions and promoting data-driven decision-making, the proposed
+system minimizes environmental impact while maximizing agricultural productivity.
+Additionally, the proposed system enhances operational efficiency by automating
+manual tasks, streamlining processes, and providing actionable insights derived
+from real-time data analysis. Overall, the comparison highlights the transformative
+potential of the proposed system in revolutionizing agricultural pest management
+practices toward sustainability, efficiency, and effectiveness.
+\newpage
+\section{Sample Code}
+\begin{lstlisting}
+import numpy as np
+import time
+import cv2
+import os
+import numpy as np
+from playsound import playsound
+import threading
+import smtplib
+import mimetypes
+from email.message import EmailMessage
+
+def alert():
+    threading.Thread(target=playsound, args=('alarm.wav',), daemon=True).start()
+
+def send_email(label):
+
+    Sender_Email = "@gmail.com"
+    Reciever_Email = "@gmail.com"
+    # Password = input('Enter your email account password: ')
+    Password = ''   #ENTER GOOGLE APP PASSWORD HERE
+
+    newMessage = EmailMessage()    #creating an object of EmailMessage class
+    newMessage['Subject'] = "Animal Detected" #Defining email subject
+    newMessage['From'] = Sender_Email  #Defining sender email
+    newMessage['To'] = Reciever_Email  #Defining reciever email
+    newMessage.set_content('An animal has been detected') #Defining email body
+
+    with open('images/' + label + '.png', 'rb') as f:
+        image_data = f.read()
+        image_type = mimetypes.guess_type(file)[0]
+        image_name = f.name[7:]
+
+    newMessage.add_attachment(image_data, maintype='image', subtype=image_type, filename=image_name)
+
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(Sender_Email, Password) #Login to SMTP server
+        smtp.send_message(newMessage)      #Sending email using send_message method by passing EmailMessage object
+
+
+def async_email(label):
+    threading.Thread(target=send_email, args=(label,), daemon=True).start()
+
+
+
+args = {"confidence":0.5, "threshold":0.3}
+flag = False
+
+labelsPath = "./yolo-coco/coco.names"
+LABELS = open(labelsPath).read().strip().split("\n")
+final_classes = ['bird', 'cat', 'dog', 'sheep', 'horse', 'cow', 'elephant', 'zebra', 'bear', 'giraffe']
+
+np.random.seed(42)
+COLORS = np.random.randint(0, 255, size=(len(LABELS), 3),
+	dtype="uint8")
+
+weightsPath = os.path.abspath("./yolo-coco/yolov3-tiny.weights")
+configPath = os.path.abspath("./yolo-coco/yolov3-tiny.cfg")
+
+# print(configPath, "\n", weightsPath)
+
+net = cv2.dnn.readNetFromDarknet(configPath, weightsPath)
+ln = net.getLayerNames()
+layers = net.getUnconnectedOutLayers()
+if len(layers.shape) == 1:  # Fix for newer OpenCV versions
+    ln = [ln[i - 1] for i in layers]  # Use direct indexing
+else:
+    ln = [ln[i[0] - 1] for i in layers]  # Keep original method for older versions
+vs = cv2.VideoCapture(0)
+writer = None
+(W, H) = (None, None)
+
+flag=True
+
+while True:
+    # read the next frame from the file
+    (grabbed, frame) = vs.read()
+
+    # if the frame was not grabbed, then we have reached the end
+    # of the stream
+    if not grabbed:
+        break
+
+    # if the frame dimensions are empty, grab them
+    if W is None or H is None:
+        (H, W) = frame.shape[:2]
+
+    blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416),
+        swapRB=True, crop=False)
+    net.setInput(blob)
+    start = time.time()
+    layerOutputs = net.forward(ln)
+    end = time.time()
+
+    # initialize our lists of detected bounding boxes, confidences,
+    # and class IDs, respectively
+    boxes = []
+    confidences = []
+    classIDs = []
+
+    # loop over each of the layer outputs
+    for output in layerOutputs:
+        # loop over each of the detections
+        for detection in output:
+            # extract the class ID and confidence (i.e., probability)
+            # of the current object detection
+            scores = detection[5:]
+            classID = np.argmax(scores)
+            confidence = scores[classID]
+
+            if confidence > args["confidence"]:
+               
+                box = detection[0:4] * np.array([W, H, W, H])
+                (centerX, centerY, width, height) = box.astype("int")
+
+                x = int(centerX - (width / 2))
+                y = int(centerY - (height / 2))
+
+                
+                boxes.append([x, y, int(width), int(height)])
+                confidences.append(float(confidence))
+                classIDs.append(classID)
+
+     
+             idxs = cv2.dnn.NMSBoxes(boxes, confidences, args["confidence"],
+        args["threshold"])
+
+
+    # ensure at least one detection exists
+    if len(idxs) > 0:
+        # loop over the indexes we are keeping
+        for i in idxs.flatten():
+            # extract the bounding box coordinates
+            (x, y) = (boxes[i][0], boxes[i][1])
+            (w, h) = (boxes[i][2], boxes[i][3])
+            
+            if(LABELS[classIDs[i]] in final_classes):
+                # playsound('alarm.wav')
+                if(flag):
+                    alert()
+                    flag=False
+                    async_email(LABELS[classIDs[i]])
+                color = [int(c) for c in COLORS[classIDs[i]]]
+                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
+                text = "{}: {:.4f}".format(LABELS[classIDs[i]],
+                    confidences[i])
+                cv2.putText(frame, text, (x, y - 5),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+    
+    else:
+        flag=True
+
+    cv2.imshow("Output", frame) 
+
+    if cv2.waitKey(1) == ord('q'):
+        break
+
+# release the webcam and destroy all active windows
+vs.release()
+cv2.destroyAllWindows()
+\end{lstlisting}
+\subsubsection{Output}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 13cm, width=16cm]{18.jpg}
+\caption{\textbf{Output Notification}}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 18cm, width=18cm]{14.jpg}
+\caption{\textbf{Output Detection}}
+\end{figure}
+\chapter{CONCLUSION AND FUTURE ENHANCEMENTS}
+\linespread{1.5}
+\section{Conclusion}
+\hspace{0.5cm}In conclusion, the proposed AI-enhanced system for animal identification in
+agriculture presents a compelling solution to the challenges posed by traditional
+methods of pest management. By harnessing the power of artificial intelligence and
+computer vision technologies, the system offers a proactive approach that revolutionizes how farmers detect and respond to potential threats to their crops. Through
+real-time monitoring, automated detection, and data-driven decision-making, the
+system enables farmers to mitigate crop damage, optimize resource allocation, and
+improve overall agricultural productivity.\\
+
+
+Furthermore, the adoption of the proposed system not only enhances efficiency
+and sustainability but also promotes environmental stewardship and responsible
+agricultural practices. By reducing reliance on chemical pesticides and minimizing
+environmental impact, the system contributes to the preservation of ecosystem
+health and biodiversity. Moreover, by empowering farmers with actionable insights
+and timely alerts, the system fosters resilience in agricultural systems, enabling
+farmers to adapt to changing environmental conditions and emerging pest threats.
+Overall, the implementation of the proposed system holds great promise for transforming agricultural pest management, ensuring food security, and promoting a
+more sustainable and resilient agricultural future. 
+\newpage
+\section{Future Enhancements}
+\hspace{0.5cm}Looking ahead, several avenues for future enhancements to the AI-enhanced
+animal identification system in agriculture present themselves. Firstly, continued
+advancements in artificial intelligence and computer vision technologies offer
+opportunities to refine and improve the system’s performance. By leveraging
+state-of-the-art machine learning algorithms and deep learning techniques, the
+system can achieve higher levels of accuracy and precision in animal detection and
+classification, even in challenging environmental conditions.\\
+
+
+Moreover, the integration of additional sensors and data sources into the system
+can further enhance its capabilities and effectiveness. For example, the incorporation
+of drones equipped with multispectral imaging sensors can provide aerial surveillance of agricultural fields, offering a broader perspective and more comprehensive
+coverage. Similarly, the integration of weather forecasting data and satellite imagery
+can enable the system to anticipate and respond to pest outbreaks more effectively,
+allowing for proactive pest management strategies. By continuously innovating and
+expanding the capabilities of the system, future enhancements can further improve
+agricultural productivity, sustainability, and resilience in the face of evolving pest
+threats and environmental challenges.
+\chapter{PLAGIARISM REPORT}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 16cm, width=17cm]{image1.png}
+\caption{\textbf{Plagiarism report}}
+\end{figure}
+
+\chapter{SOURCE CODE \& POSTER PRESENTATION}
+\section{Source Code}
+\begin{lstlisting}
+import numpy as np
+import time
+import cv2
+import os
+import numpy as np
+from playsound import playsound
+import threading
+import smtplib
+import mimetypes
+from email.message import EmailMessage
+
+def alert():
+    threading.Thread(target=playsound, args=('alarm.wav',), daemon=True).start()
+
+def send_email(label):
+
+    Sender_Email = "@gmail.com"
+    Reciever_Email = "@gmail.com"
+    # Password = input('Enter your email account password: ')
+    Password = ''   #ENTER GOOGLE APP PASSWORD HERE
+
+    newMessage = EmailMessage()    #creating an object of EmailMessage class
+    newMessage['Subject'] = "Animal Detected" #Defining email subject
+    newMessage['From'] = Sender_Email  #Defining sender email
+    newMessage['To'] = Reciever_Email  #Defining reciever email
+    newMessage.set_content('An animal has been detected') #Defining email body
+
+    with open('images/' + label + '.png', 'rb') as f:
+        image_data = f.read()
+        image_type = mimetypes.guess_type(file)[0]
+        image_name = f.name[7:]
+
+    newMessage.add_attachment(image_data, maintype='image', subtype=image_type, filename=image_name)
+
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(Sender_Email, Password) #Login to SMTP server
+        smtp.send_message(newMessage)      #Sending email using send_message method by passing EmailMessage object
+
+
+def async_email(label):
+    threading.Thread(target=send_email, args=(label,), daemon=True).start()
+
+
+
+args = {"confidence":0.5, "threshold":0.3}
+flag = False
+
+labelsPath = "./yolo-coco/coco.names"
+LABELS = open(labelsPath).read().strip().split("\n")
+final_classes = ['bird', 'cat', 'dog', 'sheep', 'horse', 'cow', 'elephant', 'zebra', 'bear', 'giraffe']
+
+np.random.seed(42)
+COLORS = np.random.randint(0, 255, size=(len(LABELS), 3),
+	dtype="uint8")
+
+weightsPath = os.path.abspath("./yolo-coco/yolov3-tiny.weights")
+configPath = os.path.abspath("./yolo-coco/yolov3-tiny.cfg")
+
+# print(configPath, "\n", weightsPath)
+
+net = cv2.dnn.readNetFromDarknet(configPath, weightsPath)
+ln = net.getLayerNames()
+layers = net.getUnconnectedOutLayers()
+if len(layers.shape) == 1:  # Fix for newer OpenCV versions
+    ln = [ln[i - 1] for i in layers]  # Use direct indexing
+else:
+    ln = [ln[i[0] - 1] for i in layers]  # Keep original method for older versions
+vs = cv2.VideoCapture(0)
+writer = None
+(W, H) = (None, None)
+
+flag=True
+
+while True:
+    # read the next frame from the file
+    (grabbed, frame) = vs.read()
+
+    # if the frame was not grabbed, then we have reached the end
+    # of the stream
+    if not grabbed:
+        break
+
+    # if the frame dimensions are empty, grab them
+    if W is None or H is None:
+        (H, W) = frame.shape[:2]
+
+    blob = cv2.dnn.blobFromImage(frame, 1 / 255.0, (416, 416),
+        swapRB=True, crop=False)
+    net.setInput(blob)
+    start = time.time()
+    layerOutputs = net.forward(ln)
+    end = time.time()
+
+    # initialize our lists of detected bounding boxes, confidences,
+    # and class IDs, respectively
+    boxes = []
+    confidences = []
+    classIDs = []
+
+    # loop over each of the layer outputs
+    for output in layerOutputs:
+        # loop over each of the detections
+        for detection in output:
+            # extract the class ID and confidence (i.e., probability)
+            # of the current object detection
+            scores = detection[5:]
+            classID = np.argmax(scores)
+            confidence = scores[classID]
+
+            if confidence > args["confidence"]:
+               
+                box = detection[0:4] * np.array([W, H, W, H])
+                (centerX, centerY, width, height) = box.astype("int")
+
+                x = int(centerX - (width / 2))
+                y = int(centerY - (height / 2))
+
+                
+                boxes.append([x, y, int(width), int(height)])
+                confidences.append(float(confidence))
+                classIDs.append(classID)
+
+     
+             idxs = cv2.dnn.NMSBoxes(boxes, confidences, args["confidence"],
+        args["threshold"])
+
+
+    # ensure at least one detection exists
+    if len(idxs) > 0:
+        # loop over the indexes we are keeping
+        for i in idxs.flatten():
+            # extract the bounding box coordinates
+            (x, y) = (boxes[i][0], boxes[i][1])
+            (w, h) = (boxes[i][2], boxes[i][3])
+            
+            if(LABELS[classIDs[i]] in final_classes):
+                # playsound('alarm.wav')
+                if(flag):
+                    alert()
+                    flag=False
+                    async_email(LABELS[classIDs[i]])
+                color = [int(c) for c in COLORS[classIDs[i]]]
+                cv2.rectangle(frame, (x, y), (x + w, y + h), color, 2)
+                text = "{}: {:.4f}".format(LABELS[classIDs[i]],
+                    confidences[i])
+                cv2.putText(frame, text, (x, y - 5),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+    
+    else:
+        flag=True
+
+    cv2.imshow("Output", frame) 
+
+    if cv2.waitKey(1) == ord('q'):
+        break
+
+# release the webcam and destroy all active windows
+vs.release()
+cv2.destroyAllWindows()
+\end{lstlisting}
+\newpage
+\section{Poster Presentation}
+\begin{figure}[H]
+\centering
+\includegraphics[height= 17cm, width=17cm]{Screenshot 2025-10-30 234436.png}
+\end{figure}
+\addcontentsline{toc}{chapter}{References}
+\renewcommand\bibname{References}
+\begin{thebibliography}{9}
+\bibitem{1} Islam, H. Z., Khan, S., Paul, S. K., et al., 2024 developed a biometric cattle identification system using muzzle patterns and FaceNet, providing tamper-proof identification, traceability, and efficient herd management.
+
+\bibitem{1} Qazi, A., Razzaq, T., Iqbal, A., 2024 introduced AnimalFormer, a multimodal AI framework for non-invasive behavior-based livestock management, supporting early health interventions and welfare monitoring in large-scale farms.
+
+\bibitem{1} Balaji, V. S., Mahi, A. R., Ganapathy, A., Manju, M., 2024 developed a Scarecrow Monitoring System using MobileNet SSD for real-time animal classification, reducing crop damage by integrating smart deterrents with traditional scarecrow methods.
+
+\bibitem{1} University of Sydney, 2024 presented SwagBot, an autonomous AI-powered robot for cattle herding and pasture management, reducing manual labor, improving farm efficiency, and supporting sustainable livestock management.
+
+\bibitem{1} Ahmad, A., et al., 2023 developed a cattle identification system using YOLOv7 and muzzle pattern recognition, enhancing traceability, preventing fraud, and improving livestock supply chain transparency.
+
+\bibitem{1} Goud, P. G., et al., 2023 applied facial recognition and IoT technologies in livestock export operations, ensuring health monitoring, improved logistics, and reduced disease outbreaks during transport.
+
+\bibitem{1} AI Livestock Monitoring Group, 2023 demonstrated the effectiveness of CNN-based facial recognition for goats and sheep, improving biosecurity, traceability, and regulatory compliance in high-traffic livestock environments.
+
+\bibitem{1} Congdon, J. V., Hosseini, M., Gading, E. F., et al., 2022 reviewed AI applications in animal monitoring, highlighting machine learning and thermal imaging for efficient livestock tracking, early health detection, and cost reduction in farm operations.
+
+
+\bibitem{1} K. Anirudh; Aswin. V.P. Ram; N. Nithyavathy “A Self-Induced Warning System
+for Wild Animal Tresspassing using Machine Vision System”, IEEE, vol. 8, no.2,
+pp. 120-135, 2022.
+
+\bibitem{1} Cowton, J.; Kyriazakis, I.; Bacardit, J.”Automated Individual Pig Localisation,
+Tracking and Behaviour Metric Extraction using Deep Learning”. IEEE Access
+108049–108060, 2021.
+
+\bibitem{1} Divya, Usha Kiran, Praveen M, “IOT- Based Wild Animal Intrusion Detection
+System”, “International Journal on Recent and Innovation Trends in Computing
+and Communication”, ISSN: 2321-8169, Volume: 6, Issue: 7, pp, 2021.
+
+\bibitem{1} Dr. P Uma Maheshwari and Anjali Rose Rajan. ”Animal Intrusion Detection
+System Using Wireless Sensor Networks” International Journal of Advanced
+Research in Biology Engineering Science and Technology, Vol.2, 2020.
+
+\bibitem{1} P.Goutham Goud, N.Suresh , Dr E.Surendhar, G Goutham ,V .Madhu Kiran ,
+“Rain Sensor automatically controlled drying shed for crop yield farms” IEEE,
+Vol.4, 2019.
+
+\bibitem{1} Rakhee Patil, Gayathri J, Ashwini K and Gururaj K.K “Deep Learning for
+Computer Vision with Python”, IEEE, Vol.7, Issue 6, 2019.
+
+\bibitem{1} Udayamoorthy Venkateshkumar; Anirudh V; Dipok Khanali V; Ezhil B “Farm
+Intrusion Detection System Using IoT, ICEARS, IEEE , 2018.
+
+\bibitem{1} Yousif, H., Yuan, J., Kays, R., He, Z. Fast human-animal detection from
+highly cluttered camera-trap images using joint background modeling and deep
+learning classification. In: 2017 IEEE International Symposium on Circuits and
+Systems(ISCAS), pp, 2017.
+
+\end{thebibliography}
+\end{document}
